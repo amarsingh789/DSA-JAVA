@@ -6,7 +6,7 @@ public class SelectionSorting {
         for(int i=0; i<arr.length -1; i++){
             // minpos = min position
             int minPos = i;
-            for(int j = i+1; j<arr.length - 1; j++){
+            for(int j = i+1; j<arr.length; j++){
                 if(arr[minPos] > arr[j]){
                     minPos = j;
                 }
