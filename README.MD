@@ -1,10 +1,11 @@
 # Sorting Algorithms in Java
 
-This project contains three Java examples that sort integer arrays in ascending order:
+This project contains Java examples that demonstrate four sorting approaches:
 
 1. Bubble sort
 2. Selection sort
 3. Insertion sort
+4. Java's built-in `Arrays.sort`
 
 Each algorithm rearranges the given array in place, so it changes the original array rather than creating a sorted copy.
 
@@ -50,9 +51,29 @@ The `main` method sorts `[5, 1, 3, 2, 4]` and prints:
 1 2 3 4 5
 ```
 
+## 4. Java built-in sorting
+
+**Source:** `Sorting\InBuildSort.java`
+
+Java provides the `Arrays.sort` methods so you can sort arrays without writing the sorting algorithm yourself. This example uses an `Integer[]` (object array) and calls:
+
+```java
+Arrays.sort(arr, 0, 3, Collections.reverseOrder());
+```
+
+The `fromIndex` is inclusive and the `toIndex` is exclusive, so this call sorts only indexes `0`, `1`, and `2` in descending order. Elements from index `3` onward remain unchanged. The starting array is `[5, 4, 1, 3, 2]`; its first three values are already in descending order, so the program prints:
+
+```text
+5 4 1 3 2
+```
+
+To sort the entire array in ascending order, use `Arrays.sort(arr)`. To sort the entire array in descending order, use `Arrays.sort(arr, Collections.reverseOrder())`. The reverse-order overload requires an object array such as `Integer[]`, not a primitive `int[]`.
+
+`InBuildSort.java` also defines a custom method named `InBuildSort(Integer[] arr)`. That method implements selection sort, but its call in `main` is commented out, so the current program uses Java's built-in sort instead.
+
 ## Shared methods
 
-Each class has a `printArr(int[] arr)` method. It prints each array value followed by a space, then prints a newline. Each `main` method creates its own sample array, calls its sorting method, and prints the result.
+The sorting classes have a `printArr` method that prints each array value followed by a space, then prints a newline. Each `main` method creates a sample array and displays its result.
 
 ## Complexity comparison
 
@@ -61,15 +82,16 @@ Each class has a `printArr(int[] arr)` method. It prints each array value follow
 | Bubble sort | O(n²) | O(n²) | O(n²) | O(1) | Yes |
 | Selection sort | O(n²) | O(n²) | O(n²) | O(1) | No |
 | Insertion sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| `Arrays.sort` on object arrays | O(n) | O(n log n) | O(n log n) | O(n) | Yes |
 
-Here, *n* is the number of array elements. This bubble sort implementation does not stop early when a pass makes no swaps, so its best-case time is also O(n²). Insertion sort's best case occurs when the array is already sorted.
+Here, *n* is the number of elements being sorted. The `Arrays.sort` row refers to Java's stable object-array sort; its actual temporary-space use can vary with the input. This bubble sort implementation does not stop early when a pass makes no swaps, so its best-case time is also O(n²). Insertion sort's best case occurs when the array is already sorted.
 
 ## Compile and run
 
-From the project directory (the directory containing this README), compile all three classes:
+From the project directory (the directory containing this README), compile the examples:
 
 ```powershell
-javac -d . Sorting\BasicSorting.java Sorting\SelectionSorting.java Sorting\InsertionSorting.java
+javac -d . Sorting\BasicSorting.java Sorting\SelectionSorting.java Sorting\InsertionSorting.java Sorting\InBuildSort.java
 ```
 
 Run an algorithm by launching its class:
@@ -78,4 +100,5 @@ Run an algorithm by launching its class:
 java Sorting.BasicSorting
 java Sorting.SelectionSorting
 java Sorting.InsertionSorting
+java InBuildSort
 ```

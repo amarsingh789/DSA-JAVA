@@ -1,4 +1,6 @@
-package Sorting;
+import java.util.Arrays;
+
+// package Sorting;
 
 public class InsertionSorting {
     public static void insertionSort(int arr[]){
@@ -25,7 +27,9 @@ public class InsertionSorting {
 
     public static void main(String args[]){
         int arr[] = {5, 1, 3, 2, 4};
-        insertionSort(arr);
+        // insertionSort(arr);
+        // Arrays.sort(arr);
+        Arrays.sort(arr, 0, 3);
         printArr(arr);
     }
 }
